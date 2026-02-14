@@ -1,0 +1,19 @@
+[package]
+name = "GeradorEAN"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+eframe = "0.29" # Wrapper oficial para o egui
+rand = "0.8"    # Geração de números aleatórios
+# Otimizações para Sistemas de Baixa Latência / Hardware Modesto
+
+[profile.release]
+opt-level = "z"     # Otimizar para tamanho (binário menor carrega mais rápido no cache da CPU)
+lto = true          # Link Time Optimization (otimização entre crates)
+codegen-units = 1   # Reduz paralelismo na compilação para gerar código melhor otimizado
+panic = "abort"     # Remove lógica de unwinding, economizando espaço
+strip = true        # Remove símbolos (strip)
+
+[build-dependencies]
+winres = "0.1"
